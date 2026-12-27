@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+Desktop.ini
+.env
+.env.*
+node_modules/
+__pycache__/
+*.log
+*.blend1
+tools/pip/build/
