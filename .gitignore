@@ -8,3 +8,13 @@ __pycache__/
 *.log
 *.blend1
 tools/pip/build/
+biblioteca/
+formatos/*.zip
+episodios/
+lotes/
+producoes/
+provas/
+
+.rodolfi/
+daes/
+Entrada-DAE/

@@ -1,10 +1,189 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0d0d0e"><title>Forma — Estúdio de vídeo</title><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="bar"><button class="logo" onclick="go(0)" aria-label="Forma, início"><svg viewBox="0 0 36 36" fill="currentColor"><path d="M3 8Q3 4 7 4H34L28 13H3ZM3 16H26L20 25H12L3 34Z"/></svg>Forma</button><nav id="nav"></nav><div class="tools"><button class="connector" onclick="connections()"><span data-i="link"></span>Conexões</button><button class="icon colorpick" aria-label="Cores" title="Cores" onclick="themes()"><i></i></button><button class="icon" data-i="help" aria-label="Como funciona" onclick="guide()"></button><button class="avatar" aria-label="Seus projetos" onclick="projects()">AC</button></div></div></header>
-<main><div id="hero"><h1>O que vamos criar hoje?</h1>
-<section id="composer"><div id="tray"></div><textarea id="idea" rows="2" placeholder="Descreva seu vídeo ou arraste imagens e referências aqui..." aria-label="Ideia para o vídeo"></textarea>
-<div id="promptbar"></div>
-<div class="flex controls"><button data-i="plus" class="round" aria-label="Adicionar" onclick="addMenu()"></button><button class="chip" id="formats" onclick="pick()"></button><button class="chip" id="character" onclick="people()"></button><button class="chip" id="plugins" onclick="openPlugins()"></button><button class="chip" id="spec" onclick="settings()"></button><div class="sp"></div><button class="icon" id="mic" data-i="mic" aria-label="Ditar ideia" onclick="dictate()"></button><button class="primary" id="generate" onclick="createVideos()"></button></div></section></div>
-<div id="shelf"></div><div id="grid"></div></main>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0d0d0e"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20fill%3D%22%23ff6b57%22%3E%3Cpath%20d%3D%22M3%2090%2011%2075%2020%2074%2032%2038%2065%208V28L35%2050%2020%2077%2038%2053%2086%2022%2085%2047%2038%2065%2016%2087%2041%2068%2098%2050%2091%2085%2040%2080%2015%2090Z%22/%3E%3C/svg%3E"><title>Rodolfi — Estúdio de vídeo</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="variacoes.css"><link rel="stylesheet" href="andamento.css?v=barra-2"><link rel="stylesheet" href="dae.css"><link rel="stylesheet" href="descobrir.css?v=fila-2"><style>
+#composer [hidden],.testeRapido [hidden]{display:none!important}
+#composer.isClip .controls{display:flex;flex-wrap:wrap;gap:8px}
+#composer.isClip .sp{flex:1}
+#composer.isClip #generate{margin-left:auto}
+#editProfile,#sourceUse{font:inherit;font-size:13px;padding:8px 12px;color:#eee;background:#242426;border:1px solid #404043;border-radius:24px;max-width:180px}
+#originalAudio{color:#bdbdc2;font-size:13px}
+.testeRapido{flex-wrap:wrap;gap:9px}
+#composer.isClip #formats{max-width:185px}
+#composer.isClip #spec{max-width:165px}
+@media(max-width:600px){#composer.isClip .controls #generate{flex:1 0 145px;justify-content:center}#editProfile{max-width:145px}}
+</style></head><body>
+<header><div class="bar"><button class="logo" onclick="go(0)" aria-label="Rodolfi, início"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#ff6b57"><path d="M3 90 11 75 20 74 32 38 65 8V28L35 50 20 77 38 53 86 22 85 47 38 65 16 87 41 68 98 50 91 85 40 80 15 90Z"/></svg>Rodolfi</button><nav id="nav"></nav><div class="tools"><button class="connector marcaForma" onclick="menuMarca()" aria-label="Selecionar marca"><span id="nomeMarca">Projetos</span><span data-i="down"></span></button><button class="avatar" aria-label="Contas e conexões" onclick="connections()">AC</button></div></div></header>
+<main><div id="secNav"></div><section id="areaCentral" hidden></section><div id="loteForma" hidden><span id="contagemForma"></span><button class="plain" onclick="distribuir(5)">Agendar</button><button class="plain" onclick="distribuir(6)">Criar anúncio</button><button class="plain" onclick="alternarLote()">Cancelar</button></div><div id="hero"><h1>O que vamos criar hoje?</h1>
+<section id="composer"><div id="tray"></div><textarea id="idea" rows="2" placeholder="Descreva seu vídeo ou arraste imagens e referências aqui..." aria-label="Roteiro ou ideia para o vídeo"></textarea>
+<div id="promptbar"></div><button hidden class="plain" id="avisoMedida" onclick="Camadas.ajustar()"></button>
+<div class="flex controls"><button data-i="plus" class="round" aria-label="Adicionar" onclick="addMenu()"></button><button class="chip" id="formats" onclick="pick()"></button><select id="editProfile" aria-label="Conta para editar" hidden></select><button class="chip" id="character" onclick="people()"></button><button class="chip" data-voz disabled onclick="Voz.painel()">Voz</button><button hidden class="chip" id="plugins" onclick="openPlugins()"></button><button class="chip" id="spec" aria-label="Proporção e duração" onclick="settings()"></button><div class="sp"></div><button class="icon" id="mic" data-i="mic" aria-label="Ditar ideia" onclick="dictate()"></button><button class="primary" id="generate" onclick="Producao.gerar(this)"></button></div></section><div class="testeRapido"><span id="editOnly" hidden aria-hidden="true"></span><label id="sourceMode" hidden><select id="sourceUse" aria-label="Uso do vídeo" onchange="compose()"><option value="edit">Editar original</option><option value="ref">Usar como referência</option></select></label><span id="originalAudio" hidden>Áudio original</span><select id="tipoRoteiro" aria-label="Tipo do roteiro" onchange="Camadas.atualizar()"><option value="fala">Fala exata</option><option selected value="ideia">Ideia livre</option></select><label id="linhaLegendas" hidden><input type="checkbox" id="usarLegendas" checked> Legendas</label><button class="plain reservado" onclick="Dae.abrir()">Prompts</button><button class="plain reservado" id="verPrompt" onclick="Camadas.revisar()">Direção</button><button class="plain" id="agentePadrao" onclick="Producao.selecionarModelo()">Conexões</button><button id="exemploDae" class="plain" onclick="Producao.preencher()"><span data-i="doc"></span>Exemplo de 15 s</button></div><details class="camada reservado"><summary>Prompt criativo · <span id="contarCamadas"></span></summary><textarea class="field" rows="7" readonly id="textoCamadas"></textarea><button class="plain" onclick="Camadas.copiarAtual()">Copiar</button><small>Para uma fila de até 10 vídeos, separe os roteiros com --- em uma linha.</small></details><div id="resultado" hidden></div></div>
+<section id="descobrir" hidden></section><div id="shelf"></div><div id="grid"></div><section id="variacoes" hidden></section></main>
 <dialog id="sheet"></dialog><dialog id="editor"></dialog><div role="status" id="toast"></div>
 <input hidden type="file" multiple id="files" accept="image/*,video/*,audio/*,.txt,.pdf,.md"><input hidden type="file" id="folder" webkitdirectory multiple><input hidden type="file" id="swap" accept="image/*,video/*">
-<input hidden type="file" multiple id="charFiles" accept="image/*,video/*"><input hidden type="file" multiple id="storyFiles" accept="image/*,video/*,application/pdf"><input hidden type="file" id="photos" accept="image/*,video/*" multiple><script src="app.js"></script></body></html>
+<input hidden type="file" multiple id="charFiles" accept="image/*,video/*"><input hidden type="file" multiple id="storyFiles" accept="image/*,video/*,application/pdf"><input hidden type="file" id="photos" accept="image/*,video/*" multiple><script src="acesso.js"></script><script src="catalogo.js"></script><script src="pacote.js"></script><script src="biblioteca.js?v=dae-leitura1"></script><script src="lote.js"></script><script src="variacoes.js"></script><link rel="stylesheet" href="adaptar.css"><script src="adaptar.js"></script><link rel="stylesheet" href="afiliados.css"><script src="afiliados.js?v=site3"></script><link rel="stylesheet" href="assist.css?v=1"><script src="mail-lab.js"></script><script src="assist.js?v=2"></script><script src="app.js?v=mail1"></script><script src="produzir.js?v=dae-leitura1"></script><script src="mensagem.js"></script><script src="dae.js"></script><script src="camadas.js"></script><script src="acervo.js"></script><link rel="stylesheet" href="elenco.css"><script src="elenco.js?v=dae-leitura1"></script><script src="voz.js"></script><script src="descobrir.js?v=fila-2"></script><!-- piloto15 --><script>
+;(()=>{
+ if(location.search!=='?piloto=15'){
+  if(location.hostname==='127.0.0.1'){
+   const tools=document.querySelector('header .bar .tools')
+   const link=document.createElement('a')
+   link.href='/?piloto=15';link.textContent='Piloto 15 s';link.style='color:#ff977f;font-size:13px;white-space:nowrap'
+   if(tools&&innerWidth>1000)tools.prepend(link)
+  }
+  return
+ }
+ const host=document.createElement('div')
+ document.body.append(host)
+ for(const el of document.body.children)if(el!==host)el.inert=true
+ host.style='position:fixed;inset:0;z-index:2147483647;background:#141516;overflow:auto;color-scheme:dark'
+ const root=host.attachShadow({mode:'open'})
+ root.innerHTML=`
+ <style>
+ *{box-sizing:border-box} [hidden]{display:none!important}
+ :host{font:16px/1.5 "Segoe UI",sans-serif;color:#f7f5ef;text-align:left}
+ nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+ nav{padding:20px 5%;border-bottom:1px solid #313234}nav strong{letter-spacing:-1px;font-size:22px} strong i{color:#ff795f}
+ a,small,label,p{color:#b8b9bc;font-size:14px}a:hover{color:white}
+ main{margin:clamp(24px,9vh,120px) auto;padding:0 24px;max-width:980px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:44px;align-items:center}
+ h1{font-size:clamp(32px,4vw,48px);letter-spacing:-1.7px;line-height:1.07;margin:10px 0 24px}
+ .box{border:1px solid #414346;background:#202123;border-radius:22px;padding:18px}
+ textarea{display:block;resize:vertical;width:100%;min-height:146px;background:transparent;line-height:1.45;font-family:inherit;font-size:18px;color:white;border:0;padding:6px}
+ button,select{font:inherit;font-weight:500;font-size:14px;color:inherit;border:1px solid #47484a;border-radius:12px;padding:10px;background:#292a2d;max-width:100%;cursor:pointer}
+ select{display:block;width:100%;margin:6px 0 10px;color:#fff}
+ label{flex:1 1 145px;min-width:0}
+ button{border-radius:24px;padding:12px 21px}button:hover{filter:brightness(1.12)}button:disabled{opacity:.55;cursor:default}
+ #send{background:#ff8068;border:0;color:#22100e;font-weight:700}
+ figure{margin:0;background:#242527;border-radius:23px;overflow:hidden;position:relative;aspect-ratio:9/16}
+ img,video{width:100%;height:100%;object-fit:contain;display:block}
+ figcaption{position:absolute;top:12px;left:12px;background:#141516dc;color:white;border-radius:12px;font-size:13px;padding:5px 10px;pointer-events:none}
+ details{margin:8px 0 16px;font-size:14px;color:#bbb}summary{cursor:pointer}
+ #notice{color:#ffbba1;min-height:22px}ol{list-style:none;margin:0;padding:0}li{padding:10px 4px;border-top:1px solid #38393b;display:flex;justify-content:space-between}li b{color:#99dab3}
+ @media(prefers-reduced-motion:no-preference){#queue:not([hidden]),figure{animation:enter .35s ease-out}@keyframes enter{from{opacity:0;transform:translateY(14px)}}}
+ @media(max-width:740px){main{grid-template-columns:1fr;margin:24px auto;gap:18px;padding:0 16px}label{flex-basis:100%}figure{width:65%;margin:auto}.box{padding:14px}textarea{min-height:110px}}
+ </style>
+ <nav><strong><i>◩</i> Rodolfi</strong><a href="/">Voltar ao estúdio</a></nav>
+ <main><section><small id="meta">Piloto · 15 s · 9:16 · Legendas</small>
+ <h1 id="title">Qual história vamos contar?</h1>
+ <form id="form"><div class="box">
+ <textarea required maxlength="12000" id="idea" aria-label="Pedido" placeholder="Descreva a história ou cole a fala do vídeo…"></textarea>
+ <div class="row"><label>Formato<select id="format"></select></label><label>Voz<select id="voice"></select></label></div>
+ <details><summary id="summary">Codex · Ajustes</summary>
+ <div class="row"><label>Modelo<select id="model"></select></label><label>Intensidade<select id="level"></select></label></div>
+ <label>Texto<select id="mode"><option value="idea">Ideia livre</option><option value="literal">Fala exata</option></select></label>
+ </details>
+ <footer><small>1 vídeo · 15 segundos</small><button id="send" disabled>Gerar vídeo →</button></footer>
+ </div></form>
+ <div id="queue" hidden><p id="state" role="status"></p><ol id="steps"></ol>
+ <footer><a href="/">Ver meus vídeos</a><button id="again" hidden>Novo vídeo</button></footer></div>
+ <p id="notice" role="status">Conferindo formato, voz e modelo…</p>
+ <button id="refresh" hidden>Verificar fila</button></section>
+ <figure><img id="image" alt="" hidden><video id="video" controls playsinline hidden></video><figcaption id="caption">Capa do formato</figcaption></figure></main>`
+ const $=id=>root.getElementById(id),msg=t=>$('notice').textContent=t
+ const key='rodolfi.piloto15.v1', draft=key+'.rascunho'
+ let formats,models,profile,timer,busy=false
+ async function api(path,body){
+  const r=await fetch('/api/'+path,{method:body?'POST':'GET',headers:{'X-Rodolfi':'local','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store',signal:AbortSignal.timeout(body?120000:20000)})
+  if(!r.ok)throw Object.assign(Error(),{status:r.status})
+  if(path==='estudio'){if(r.headers.get('X-Rodolfi-Anexos')!=='1'||await r.text()!=='Rodolfi-estudio-v3')throw Error();return true}return r.json()
+ }
+ const options=(id,pairs,pref)=>{const e=$(id);e.replaceChildren(...pairs.map(([v,n])=>new Option(n,v)));if(pairs.some(([v])=>v===pref))e.value=pref}
+ const selected=()=>formats.find(f=>f.id===$('format').value)
+ function cover(){
+  const src=selected()?.assets.find(a=>a.role==='cover')?.src
+  $('image').hidden=!src;if(src)$('image').src=src
+ }
+ function levels(){
+  const m=models.find(m=>m.slug===$('model').value)
+  options('level',m.niveis.map(v=>[v,({low:'Baixa',medium:'Média',high:'Alta',xhigh:'Muito alta',max:'Máxima'})[v]||v]),profile.preferencia?.forca||m.padrao)
+  $('summary').textContent='Codex · '+m.slug+' · Ajustes'
+ }
+ async function init(){
+  if(localStorage.getItem(key))return track()
+  try{
+   const [f,v,c,s]=await Promise.all(['formatos','vozes','producao/contas','estudio'].map(p=>api(p)))
+   formats=f.formats.filter(f=>f.dae&&f.assinatura&&f.digest&&f.assets?.length)
+   profile=c.perfis.find(p=>p.ativo&&p.id==='codex'&&p.agente==='codex')
+   const aula='dae-aula-biblica-ilustrada'
+   if(!formats.some(f=>f.id===aula)||!profile||!v.perfis.length)throw Error()
+   options('format',formats.map(f=>[f.id,f.name]),aula)
+   options('voice',v.perfis.map(a=>[a.id,a.nome]),v.perfis.find(a=>/^Elias/i.test(a.nome))?.id)
+   cover();$('format').onchange=cover
+   $('idea').value=sessionStorage.getItem(draft)||''
+   $('idea').oninput=()=>sessionStorage.setItem(draft,$('idea').value)
+   models=(await api('producao/modelos/'+profile.id)).catalogo.filter(m=>m.niveis?.length)
+   options('model',models.map(m=>[m.slug,m.slug]),profile.preferencia?.modelo)
+   levels();$('model').onchange=levels
+   const fields=['format','voice','model','level','mode']
+   const saved=JSON.parse(sessionStorage.getItem(draft+'.opcoes')||'{}')
+   for(const k of fields){
+    if(saved[k]&&Array.from($(k).options).some(o=>o.value===saved[k]))$(k).value=saved[k]
+    if(k==='model')levels()
+   }
+   cover()
+   $('form').addEventListener('change',()=>sessionStorage.setItem(draft+'.opcoes',JSON.stringify(Object.fromEntries(fields.map(k=>[k,$(k).value])))))
+   $('send').disabled=false;msg('')
+  }catch{msg('Não foi possível carregar o estúdio. Confira as conexões e atualize a página.')}
+ }
+ function packet(){
+  const f=selected(),texto=$('idea').value.trim(),literal=$('mode').value==='literal',nomeVoz=$('voice').selectedOptions[0].text
+  const fala=literal?'Preserve a fala literal gravada pelo servidor.':'Escreva uma locução natural e concisa para 15 segundos. Salve apenas a fala em Locucao.txt e aguarde Voz/Pronta.json antes de fechar os cortes.'
+  const direction="# Direção do episódio 001\nFormato {{formato}} • edição {{rev}} • 15 segundos • vertical 9:16 • 30 fps\n\n## Leitura e intenção\nLeia o pedido original em Contexto.json e a ficha do episódio. Use o texto do usuário como fonte do assunto. Abra o manifesto, o prompt mestre e a direção do DAE selecionado. Estude a demonstração e a prancha, especialmente proporções, contornos, fundos, iluminação e tempo entre cortes. Identifique os componentes e scripts úteis para este episódio. Preserve o modo de produção do pacote. O enredo da demonstração só entra se pedido. Se faltar um recurso obrigatório, informe a lacuna em vez de substituir o formato.\n## Encenação\nDefina a pergunta que o primeiro gesto levanta e a imagem que a responde. Mostre a ação já no primeiro segundo. Dê à ação uma consequência legível antes do desfecho. Construa poses e cenários originais coerentes com a história. Mantenha a geografia da cena, a escala e o sentido dos olhares. Garanta continuidade de roupa, mãos, adereços e expressões. Para uma passagem bíblica, respeite a referência fornecida e evite atribuir citações inventadas.\n## Voz e tempo\nUse a voz {{voz}} pelo fluxo de Montagem.md. {{fala}} Escute a gravação disponível antes de travar a duração das cenas. Apoie as mudanças de plano em palavras, movimentos ou revelações. Use pausas com intenção e preserve o fim das frases. Não troque o locutor. Sincronize as legendas em português com a fala. Preserve margens e olhos dos personagens.\n## Storyboard e execução\nEsboce os enquadramentos com o motor do formato e salve uma prancha de prévia na área permitida por Montagem.md. Registre a intenção de cada plano em Direcao.md. Compare os quadros com a demonstração. Anime a ação central de verdade, com preparação, contato e reação. Use câmera e efeitos para guiar o olhar. Edite os takes conforme Timeline.json e monte com montar_local.py.\n## Revisão\nVerifique a abertura, cada transição, movimentos rápidos e o quadro final. Procure membros duplicados, braços desconectados, variações de identidade, legendas cortadas e quadros vazios. Confira voz audível e sincronizada, encerramento natural, 450 quadros e proporção vertical. Corrija apenas os takes afetados e monte novamente quando necessário. Entregue o MP4 completo e os arquivos exigidos pelo pacote. Inclua o comprovante de leitura na resposta.\n".replaceAll('{{formato}}',()=>f.name).replaceAll('{{rev}}',()=>f.rev).replaceAll('{{voz}}',()=>nomeVoz).replaceAll('{{fala}}',fala)
+  const doc=(nome,t)=>({nome,tipo:'text/plain',papel:'referencia',dados:btoa(String.fromCharCode(...new TextEncoder().encode(t)))})
+  return {chave:crypto.randomUUID().replaceAll('-',''),texto,literal,modo:'video',confirmar:true,automatico:true,legendas:true,ratio:'9:16',seconds:15,formato:f.name,fid:f.id,digest:f.digest,assinatura:f.assinatura,perfil:profile.id,modelo:$('model').value,forca:$('level').value,voz:$('voice').value,nomeVoz,direcao:direction,extra:'Leia as fichas Video-001.md e Direcao-001.md exibidas pelo leitor. Aplique a direção ao pedido usando o DAE selecionado. '+fala,anexos:[doc('Video-001.md','# Episódio 001 · '+(literal?'Fala exata':'Ideia livre')+'\n\n'+texto),doc('Direcao-001.md',direction)]}
+ }
+ function waiting(){
+  $('form').hidden=true;$('queue').hidden=true;$('refresh').hidden=false
+  $('title').textContent='Verificando envio';msg('Buscando a confirmação do estúdio…')
+ }
+ $('form').onsubmit=async e=>{
+  e.preventDefault()
+  if(busy||$('send').disabled)return
+  if(localStorage.getItem(key))return track()
+  if(!$('idea').value.trim()||($('mode').value==='literal'&&$('idea').value.trim().length>1400))return msg('Confira o texto. A fala exata aceita até 1.400 caracteres.')
+  const q=packet();$('form').inert=true
+  busy=true;$('send').disabled=true;msg('Conferindo o acesso ao Codex…')
+  try{
+   const c=await api('producao/contas',{acao:'testar',id:q.perfil})
+   if(!c.perfis.some(p=>p.id===q.perfil&&p.teste?.ok))throw Error()
+   if(localStorage.getItem(key))return track()
+   localStorage.setItem(key,q.chave)
+   $('form').hidden=true;$('title').textContent='Preparando o envio';msg('Conferindo o pacote e os dois documentos…')
+   const j=await api('producao',q)
+   if(j.chave!==q.chave)throw Error()
+   track()
+  }catch(err){
+   if(localStorage.getItem(key)===q.chave&&[400,403,422].includes(err.status))localStorage.removeItem(key)
+   if(localStorage.getItem(key))return track()
+   $('form').hidden=false;$('send').disabled=false;$('title').textContent='Revise o pedido'
+   msg('Envio não confirmado. Confira o modelo, o formato e a conexão no estúdio.')
+  }finally{busy=false;$('form').inert=false}
+ }
+ async function track(){
+  clearTimeout(timer)
+  const id=localStorage.getItem(key)
+  if(!id)return
+  if($('queue').hidden)waiting();$('refresh').disabled=true
+  try{
+   const item=(await api('producao')).itens.find(j=>j.chave===id)
+   if(!item){msg('Ainda sem confirmação. Confira Meus vídeos antes de tentar novamente.');$('again').hidden=false;$('queue').hidden=false;timer=setTimeout(track,6000);return}
+   const j=await api('producao/'+item.id)
+   if(localStorage.getItem(key)!==id)return
+   sessionStorage.removeItem(draft)
+   const p=j.painel||{},done=j.fase==='pronto',stop=done||['cancelado','pausado','erro','revisao'].includes(j.fase)
+   $('meta').textContent=j.formato+' · '+j.seconds+' s · '+j.ratio
+   $('title').textContent=({fila:'Na fila',checando:'Conferindo acesso',pronto:'Vídeo pronto',erro:'Precisa de atenção',pausado:'Pausado',cancelado:'Cancelado',revisao:'Aguardando revisão'})[j.fase]||'Em produção'
+   $('form').hidden=true;$('queue').hidden=false;$('refresh').hidden=done;$('again').hidden=!stop
+   $('state').textContent=(p.ultima||'Pedido recebido')+' · '+(p.porcentagem??0)+'%'
+   $('steps').replaceChildren(...(p.passos||[]).map(([n,ok])=>{const li=document.createElement('li'),b=document.createElement('b');li.textContent=n;b.textContent=ok?'✓':'—';li.append(b);return li}))
+   msg(done?'':stop?'Abra Meus vídeos para ver as opções deste pedido.':'Atualizado às '+new Date().toLocaleTimeString('pt-BR'))
+   const src=done?'/resultado/'+j.id+'.mp4':p.principal?.url
+   $('video').hidden=!src;$('image').hidden=!!src||!p.capa?.url
+   if(src&&$('video').getAttribute('src')!==src)$('video').src=src
+   if(!src&&p.capa?.url)$('image').src=p.capa.url
+   $('caption').textContent=done?'Vídeo final':src?'Prévia':p.capa?'Última imagem':'Aguardando imagens'
+   if(!stop)timer=setTimeout(track,3500)
+  }catch{msg('Sem resposta do estúdio. Vou consultar a fila novamente.');timer=setTimeout(track,7000)}finally{$('refresh').disabled=false}
+ }
+ $('again').onclick=()=>{clearTimeout(timer);localStorage.removeItem(key);location.reload()}
+ $('refresh').onclick=track
+ init()
+})()
+
+</script></body></html>

@@ -1,0 +1,91 @@
+.centralJobs>summary{cursor:pointer;font-size:14px;color:var(--ink);padding:7px 0}
+#resultado .centralJobs>summary small{margin-left:8px;display:inline;font-size:13px}
+#resultado{margin-top:10px}
+#resultado:not(:has(details[open]))+#shelf{margin-top:14px}
+.tarefa .info{color:white}
+.tarefa .info small{color:#e4e4e7}
+.tarefa .runtime{background:#111b;max-width:90%;font-size:12px}
+.tarefa:after{background:linear-gradient(#09090944,transparent 35%,#0a0a0a44 52%,#0a0a0aee)}
+.ondaJob{display:block;position:absolute;inset:-20%;background:radial-gradient(ellipse at 40% 32%,#8e8089,transparent 40%),radial-gradient(ellipse at 55% 80%,#706661,transparent 40%),#282930;filter:blur(24px)}
+.fazendo .ondaJob{animation:nuvem 5s ease-in-out infinite alternate}
+@keyframes nuvem{to{transform:translate(10%,-12%) scale(1.15)}}
+.fazendo .runtime:before{content:"";height:10px;width:10px;border:2px solid #fff4;border-top-color:white;border-radius:50%;animation:giro 1.2s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+.semPrevia .middle{display:none}
+.passosBar,.etapasJob{display:flex;gap:4px;margin-top:9px}
+.passosBar i,.etapasJob span{flex:1}
+.passosBar i{height:3px;background:#fff4;border-radius:6px}
+.passosBar .feito{background:#fff}
+.etapasJob span{border-top:4px solid #8886;border-radius:3px;font-size:11px;color:var(--sub);padding-top:5px;min-width:0}
+.etapasJob .feito{border-color:var(--lime);color:var(--ink)}
+.etapasJob{margin-bottom:9px}
+.barraJob,.destaqueVoz{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0}
+.destaqueVoz{background:#8881;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
+.destaqueVoz span{flex:1;min-width:140px}
+.quadroJob{border-radius:13px;overflow:hidden;display:grid;place-items:center;background:#09090a}
+.quadroJob img,.jobView .quadroJob video{margin:0;max-height:46vh;max-width:100%;object-fit:contain}
+.quadroJob audio{width:100%;margin:16px auto}
+#galeriaJob h4{margin:18px 0 10px;font-size:14px}
+.miniJob{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px;margin-bottom:12px}
+.miniJob button{display:grid;gap:6px;text-align:left;min-width:0;grid-template-columns:100%;padding:0;font-size:12px;color:var(--sub)}
+.miniJob button:hover{color:var(--lime)}
+.jobView .miniJob video,.miniJob img{pointer-events:none;object-fit:cover;width:100%;height:104px;border-radius:9px;margin:0;background:#101011}
+.miniJob span{max-width:100%}
+.jobView pre{font-size:13px;line-height:1.55}
+.jobView .barraJob a{font-size:14px}
+#listaModelos select{min-width:0}
+@media(max-width:560px){.etapasJob{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tarefa .info b{font-size:14px}.destaqueVoz button{width:100%}.tarefa .info small{font-size:11px}.miniJob{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.fazendo .ondaJob,.fazendo .runtime:before{animation:none}}
+
+.avisoSkill,.fichaSkill{background:#202023;border:1px solid #353538;padding:14px;border-radius:15px;margin:14px 0;color:#cfcfd3;line-height:1.45;font-size:14px;overflow-wrap:anywhere}
+.avisoSkill b,.fichaSkill h3{color:#fff}
+.fichaSkill h3{margin:18px 0 12px}
+.ladoSkill{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:12px}
+.ladoSkill video,.ladoSkill img{display:block;object-fit:contain;width:100%;height:clamp(176px,30vh,340px);border-radius:10px;background:#111;margin-top:6px}
+.fichaSkill ul{padding-left:20px}
+.fichaSkill li{margin-bottom:9px}
+.fichaSkill li details{font-size:13px;color:#bfbfc4;margin:4px 0}
+.acoesSkill{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+.fichaSkill label{display:block;margin:10px 0}
+@media(max-width:500px){.ladoSkill{grid-template-columns:1fr}.acoesSkill .primary{width:100%}}
+.camada{font-size:13px;color:#bdbdc5;text-align:left;max-width:100%;margin:8px auto 14px}.camada summary{cursor:pointer;text-align:center}.camada textarea{margin-top:10px;line-height:1.45}.camada small{font-size:13px}.testeRapido{flex-wrap:wrap;align-items:center}#tipoRoteiro{border:none;background:#202023;color:#eee;border-radius:14px;padding:7px 12px;font-size:14px}
+.card .apagarCard{position:absolute;right:10px;top:56px;z-index:6;background:#151519ce;color:white;opacity:0;width:34px;height:34px;border-radius:50%}.card:hover .apagarCard,.card:focus-within .apagarCard{opacity:1}.card .apagarCard:hover{background:#a42c27}#grid.list .apagarCard{position:relative;top:auto;right:auto;opacity:1;flex-shrink:0}#avisoMedida{color:#ffb08e;grid-column:1/-1}#promptbar:empty{display:none}
+@media(hover:none){.card .apagarCard{opacity:1}}@media(max-width:680px){.testeRapido{gap:3px}.testeRapido .plain{font-size:13px;padding:5px}.edhead{flex-wrap:wrap}.edhead h2{max-width:40vw}}
+
+#composer .controls #spec{width:auto}#composer .controls #spec span{display:inline;white-space:nowrap}
+#composer textarea#idea{overflow-y:auto}
+@media(max-width:540px){#composer .controls #spec{gap:4px;padding:0;justify-content:start;font-size:12px}#composer .controls #spec svg{width:14px}.controls #mic{display:none}.controls #generate{justify-self:end}#shelf{gap:6px}}
+
+html:not(.gestao) .reservado{display:none!important}
+.card.tarefa .passosBar{display:block;height:4px;background:rgba(255,255,255,.28);border-radius:6px;overflow:hidden}
+.card.tarefa .passosBar:before{display:block;content:'';height:100%;width:var(--feito);background:var(--lime);transition:width .45s}
+.card.tarefa.falhou .runtime{background:#532b2d}
+.card.tarefa .cover,.card.tarefa .cover>img,.card.tarefa .cover>video{width:100%;height:100%;object-fit:cover}
+.card.tarefa .info{opacity:1;transform:none}
+.card.tarefa .info b{font-size:14px}
+.card.tarefa .info small{font-size:12px}
+/* Reserve espaço para a ação e deixe os três seletores cederem largura. */
+#composer .controls{min-width:0;max-width:100%}
+#composer .controls .chip .cut{min-width:0}
+@media(min-width:701px){
+  #composer .controls{
+    display:grid;
+    grid-template-columns:auto repeat(3,minmax(0,max-content)) auto minmax(0,1fr) auto max-content;
+    gap:clamp(5px,.55vw,8px)
+  }
+  #composer .controls .chip{min-width:0;padding-inline:10px;gap:6px}
+  #composer .controls #formats span{max-width:148px}
+  #composer .controls [data-voz] span{max-width:116px}
+  #composer .controls #generate{justify-self:end;padding-inline:17px}
+}
+@media(min-width:701px) and (max-width:840px){
+  #composer .controls{grid-template-columns:40px repeat(3,minmax(0,1fr));gap:9px}
+  #composer .controls .sp{display:none}
+  #composer .controls #spec{grid-column:1/3;justify-self:start}
+  #composer .controls #mic{grid-column:3;justify-self:end}
+  #composer .controls #generate{grid-column:4;justify-self:stretch;padding-inline:8px}
+}
+@media(max-width:540px){
+  #composer .controls #generate{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){.fazendo .ondaJob,.fazendo .runtime:before{animation:none}}

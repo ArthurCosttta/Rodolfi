@@ -1,0 +1,9 @@
+# Revisão do Forma
+
+Revise a interface no navegador como uma pessoa que nunca usou o aplicativo. Registre a tela, ação, resultado esperado, resultado observado e evidência de cada erro. Preserve o cabeçalho do Forma, as integrações da Central, os projetos anteriores e as mídias. Corrija a origem de cada problema na implementação existente. Confira o resultado depois de atualizar a página.
+
+1. Em 390, 900, 1150 e 1360 px e com zoom de 125%, abra um vídeo vertical com título longo. Confira reprodução, linha do tempo, controles do cabeçalho, diálogos, foco do teclado e fechamento com Esc. Nenhum botão deve encobrir o vídeo, cortar o título sem reticências ou ficar fora do diálogo.
+2. Passe por Início, Formatos, Salvos, Cronograma, Comentários, Automações, Anúncios, Produtos e seleção da marca. Verifique estados vazio, carregando, com dados, falha e permissão ausente. Inspecione também o conteúdo incorporado, menus, calendários, seletores, tabelas, rolagem, foco e contraste. Preserve fotos, miniaturas e a identidade das redes.
+3. Com uma base temporária, abra Automações pelo vídeo e pela lista. Confira marca, publicação exata, CTA, gatilho, comentário público e Messenger. Teste GUIA, quero o guia!, guiado e um comentário sem palavra-chave. Confirme que salvar deixa a regra pausada e que a falta de permissão bloqueia o envio privado.
+4. Simule duplicatas, resposta anterior da Página, comentário antigo, falha de rede, pausa, troca de Página e exclusão. Nenhum teste deve enviar comentários ou mensagens reais, ativar campanhas, usar credenciais de outra marca ou publicar conteúdo.
+5. Relate quais fluxos foram verificados, quais dependeram de simulação e quais continuam bloqueados. Entregue imagens antes e depois, sem credenciais, tokens, caminhos internos ou dados de terceiros.

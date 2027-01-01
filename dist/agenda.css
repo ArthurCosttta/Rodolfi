@@ -1,0 +1,131 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101012;--card:#1c1c20;--line:#333338;--soft:#adadb7;--accent:#ff8173}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:white;font:15px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.symbols{position:absolute}
+.ic{width:21px;height:21px;display:block;flex:none;fill:none;stroke:white;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+button,input,select,textarea,a{color:white;font:inherit;min-width:0}
+button,select,a,.fileBtn{cursor:pointer}
+button,a,.fileBtn,.tile,nav,footer,header div,strong,.row,.igTop,.profile,#device,#igPrivacy{display:flex;align-items:center;gap:10px}
+button,a,.fileBtn{background:#26262b;min-height:44px;justify-content:center;border:1px solid #39393f;border-radius:14px;padding:10px 15px;text-decoration:none;font-weight:550;transition:background .18s,transform .18s}
+button:active,a:active{transform:scale(.98)}
+button:disabled{opacity:.55}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header{padding-top:env(safe-area-inset-top)}
+header div,main{width:min(92%,680px);margin:auto}
+header div{min-height:70px;justify-content:space-between;border-bottom:1px solid #ffffff12}
+strong{font-size:23px;letter-spacing:-1px;gap:6px}
+strong svg{width:29px;height:29px}
+small,p{color:var(--soft)}
+small{font-size:13px}
+#device{font-size:12px;gap:6px}
+#device svg{width:16px;height:16px}
+#brand{width:auto;max-width:40%;margin:0}
+main{padding:20px 0 calc(126px + env(safe-area-inset-bottom))}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:4;justify-content:center;gap:6px;border-top:1px solid var(--line);background:#18181b;padding:9px 10px calc(10px + env(safe-area-inset-bottom))}
+nav button{width:min(31%,158px);flex-direction:column;gap:5px;border:0;background:#18181b;font-size:12px;padding:9px 0;color:#b5b5bd}
+nav .ic{width:23px;height:23px}
+nav [aria-pressed=true]{background:#36363c;color:#fff;font-weight:650}
+nav [aria-pressed=true] .ic{stroke-width:2.3}
+h1,h2,p{margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(28px,7.6vw,36px);line-height:1.13;letter-spacing:-.045em}
+h2{font-size:22px;letter-spacing:-.035em;line-height:1.25}
+p{margin:10px 0 18px}
+#igFlow{max-width:500px;margin:auto}
+.igTop{margin-bottom:22px}
+.igTop:has(#igBack[hidden]){display:none}
+#igClear{margin-left:auto;background:none;border:none;color:var(--soft)}
+#igStage,#kicker{font-weight:600;color:var(--soft);font-size:13px;letter-spacing:.02em}
+#igHome,#blank{text-align:center}
+#igHome>p,#blank p{max-width:310px;margin:12px auto 28px;text-wrap:balance}
+.stack{display:flex;align-items:center;justify-content:center;isolation:isolate;height:clamp(108px,17svh,155px);padding-bottom:10px}
+.tile{flex:none;justify-content:center;border-radius:14px;width:48px;height:48px;background:#323238;border:1px solid #44444a}
+.tile .ic{width:24px;height:24px}
+.stack .tile{width:74px;height:74px;border-radius:22px;background:#28282e;box-shadow:0 10px 18px #0004;transform:translate(12px,8px) rotate(-15deg)}
+.stack .tile:last-child{transform:translate(-12px,8px) rotate(15deg)}
+.stack .tile .ic{width:32px;height:32px}
+.stack .tile:nth-child(2){z-index:1;transform:none;width:86px;height:86px;border-radius:28px;background:#37373e;border-color:#55555f;box-shadow:inset 0 1px 1px #ffffff35,0 8px 22px #0005}
+.stack .tile:nth-child(2) .ic{width:44px;height:44px;stroke-width:1.7}
+.choices{border-radius:22px;border:1px solid var(--line);background:var(--card);padding:0 17px}
+.route{width:100%;gap:14px;background:var(--card);border:none;border-radius:0;padding:20px 0;text-align:left;font-size:17px;letter-spacing:-.02em;justify-content:start}
+.route+.route{border-top:1px solid var(--line)}
+.route>.ic,#igSetup a>.ic{margin-left:auto;width:18px}
+.route small,.profile small{font:400 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:block;margin-top:3px;letter-spacing:0}
+#igResume{width:100%;margin-top:14px}
+#igPrivacy{margin:26px auto 0;max-width:320px;font-size:13px;justify-content:center;line-height:1.5;gap:10px}
+#igPrivacy svg{width:18px}
+#igHome:not([hidden])~#igPrivacy{max-width:275px}
+label{display:block;margin:17px 0 10px;font-size:14px;font-weight:550}
+input,textarea,select{width:100%;margin:7px 0 0;padding:13px;border-radius:14px;background:var(--card);border:1px solid #38383e;font-size:16px;font-weight:400;display:block}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{color:#9797a1}
+.fileBtn{display:flex;justify-content:start;position:relative;overflow:hidden;background:var(--card);padding:12px}
+.fileBtn input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.fileBtn:focus-within{outline:2px solid var(--accent)}
+#fileLabel{overflow-wrap:anywhere}
+.accent{background:var(--accent);color:#250e0c;font-weight:650;border:0}
+.accent:has(.ic){background:#c34439;color:white}
+.accent .ic{stroke:white}
+.wide{width:100%;margin-top:15px;min-height:52px}
+#igPreview .row{justify-content:start}
+#igPreview .row button{font-size:13px;padding:10px}
+#igCount{margin-left:auto}
+article{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0;overflow-wrap:anywhere}
+.profile{gap:18px}
+#igDownload{border-radius:50%;width:90px;height:90px;flex:none;position:relative;padding:0}
+#igPhoto{border-radius:50%;object-fit:cover;width:100%;height:100%}
+#igDownload span{position:absolute;right:-4px;bottom:-4px;background:#35353c;border:2px solid var(--card);border-radius:50%;padding:7px}
+#igDownload svg{width:17px;height:17px}
+#igSetup a{justify-content:start;margin-top:12px;padding:13px;background:var(--card);font-size:15px}
+#igSetup a .tile{width:42px;height:42px}
+#igMsg:not(:empty){position:sticky;bottom:calc(100px + env(safe-area-inset-bottom));padding:14px;background:#35353c;border-radius:14px;margin-top:16px;box-shadow:0 6px 30px #0008}
+.row,footer{justify-content:space-between;flex-wrap:wrap}
+#kicker{margin:8px 0}
+#status{margin-top:8px}
+#blank{padding:40px 0 10px}
+#list article h2{margin-top:12px}
+#list article p{white-space:pre-line;color:#d7d7dc}
+footer{margin-top:16px;justify-content:start}
+footer:has(>button:only-child),footer:has(.accent){justify-content:end}
+footer button{font-size:14px}
+#list footer button:last-child{margin-left:auto}
+#notice,#error,#explain{font-size:14px}
+#error,#notice[role=alert]{color:#ffab9b}
+#notice:empty,#error:empty{display:none}
+dialog{background:#17171b;color:white;width:min(96%,490px);border:1px solid var(--line);border-radius:22px;padding:22px;max-height:92dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#000b}
+#code{max-width:100%;border-radius:14px}
+@media(max-width:520px){dialog{margin:auto 0 0;width:100%;max-width:100%;border-bottom:none;border-radius:22px 22px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
+@media(max-width:365px){.route{gap:9px;font-size:16px}.tile{width:40px;height:40px}.choices{padding:0 12px}.route small{font-size:12px}#igPreview .row{gap:5px}#igPreview .row button{padding:8px}button{font-size:14px}#projects{padding:8px}}
+@media(prefers-reduced-motion:no-preference){
+.stack .tile{animation:lift .38s ease-out}
+.stack .tile:nth-child(2){animation-duration:.52s}
+dialog[open]{animation:lift .22s ease-out}
+@keyframes lift{from{translate:0 14px;scale:.93}to{translate:0 0;scale:1}}
+}
+#blank[hidden]+footer{margin-bottom:10px}
+#notice:empty{display:none}
+html{scroll-padding-bottom:135px}
+#igMsg:empty{display:none}
+
+#igCreate .tile{background:#c34439;border-color:#da5c50}
+
+nav{gap:2px}
+nav button{min-width:0;flex:1;padding-inline:0;max-width:140px}
+@media(max-width:370px){nav button{font-size:10.5px}}
+#mobileConnection{margin:0 0 20px}
+#mobileConnection label{margin-top:0}
+#accountNames,#pcHint,#ruleMsg,#simulation,#ruleBrand{font-size:14px;color:#c6c6ce;white-space:pre-line;overflow-wrap:anywhere}
+#mobileStatus:not(:empty){background:#303035;padding:12px;border-radius:14px;position:fixed;bottom:108px;left:4%;width:92%;z-index:6}
+#mobileSeconds{width:42%}
+.inline{display:flex;gap:8px;align-items:center}
+.inline input{margin:0;width:20px;accent-color:#fc7465}
+#mobileGenerate,#rulesBtn{margin:20px 0;width:100%}
+#mobilePlayer{width:100%;max-height:62dvh;margin-bottom:10px;background:black}
+#device{max-width:54%;text-align:right}
+#ruleMsg{position:sticky;bottom:0;background:#17171b}
+#rulesList button,#mobileJobs button{margin-top:9px}
+#ruleMsg:not(:empty){padding:12px 0}
+#rulesPanel select{width:100%}
+
+#refreshBrands,#unlink{display:inline-flex;font-size:13px;padding:7px 11px;margin:10px 5px 0 0;min-height:40px}#verified{color:#ffb2a7}

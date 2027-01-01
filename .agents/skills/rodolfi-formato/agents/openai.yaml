@@ -1,0 +1,4 @@
+interface:
+  display_name: "Formatos do Rodolfi"
+  short_description: "Cadastre e reutilize formatos de vídeo no Rodolfi"
+  default_prompt: "Use $rodolfi-formato para ativar o formato anexado no Rodolfi e conferir a capa, o vídeo e o pedido para outro tema."

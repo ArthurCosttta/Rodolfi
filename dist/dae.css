@@ -1,0 +1,58 @@
+#mapaDae{width:min(1000px,96vw);height:min(710px,92dvh);max-width:none;max-height:none;padding:0;color:var(--ink);background:#171719;border:1px solid #363639;border-radius:22px;overflow:hidden}
+#mapaDae[open]{display:flex;flex-direction:column}
+#mapaDae::backdrop{background:#000a;backdrop-filter:blur(5px)}
+#mapaDae[aria-busy] button,#mapaDae[aria-busy] textarea{pointer-events:none;opacity:.7}
+#mapaDae :is(button,input,textarea,select){font-size:14px}
+#mapaDae h2{margin:0;font-size:21px}
+.daeTopo,.daeFim,.daeNome,.daeExtra,.daeLegenda,#daeBotoes{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.daeTopo{padding:14px 20px 14px 26px;border-bottom:1px solid var(--line)}
+.daeGrade{display:grid;grid-template-columns:28% minmax(0,1fr);flex:1;min-height:0}
+.daeGrade aside{padding:26px 16px;background:#131315;overflow:auto;border-right:1px solid var(--line)}
+.daeGrade aside>strong,.daeResumo,.daeDir{display:block;padding:0 10px}
+.daeResumo,.daeDir,.daeLegenda,.daeArqs p,#daeStatus,.rotaDae small{font-size:13px;line-height:1.55;color:var(--sub);overflow-wrap:anywhere}
+.daeResumo{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;margin:7px 0 22px;white-space:pre-line}
+.daeDir{margin-bottom:8px}
+.rotaDae{display:flex;align-items:center;gap:10px;width:100%;height:auto;min-height:70px;padding:10px;text-align:left;margin-bottom:8px;border-radius:12px;white-space:normal}
+.rotaDae img{width:38px;height:50px;object-fit:cover;border-radius:6px}
+.rotaDae span{flex:1;overflow-wrap:anywhere}
+.rotaDae small,.daeArqs small{display:block;margin-top:4px}
+.rotaDae b{font-size:20px;font-weight:400}
+.rotaDae.ligada{background:#252528}
+.rotaDae.ligada b,.daeAbas button.ativa{color:var(--lime)}
+.daePainel,#daeConteudo{display:flex;min-height:0;flex-direction:column;flex:1}
+.daePainel{padding:22px 26px 18px;min-width:0}
+.daeNome{justify-content:flex-start;flex-wrap:wrap}
+.daeNome strong{font-size:19px;overflow-wrap:anywhere}
+.daeNome .secondary{margin-left:auto}
+#mapaDae select{color:var(--ink);border:1px solid #404043;border-radius:8px;padding:6px 8px;background:#252528}
+.daeAbas{display:flex;gap:20px;margin:14px 0;border-bottom:1px solid var(--line)}
+.daeAbas button{padding:10px 0;height:auto;color:var(--sub);border-bottom:2px solid transparent;border-radius:0}
+.daeAbas button.ativa{border-color:currentColor}
+.daeLegenda{margin-bottom:10px}
+#daeTexto{border:1px solid var(--line);border-radius:12px;padding:17px 18px;flex:1;min-height:80px;resize:none;width:100%;color:#eeeef0;background:#101012;line-height:1.65;overflow:auto;white-space:pre-wrap}
+#daeTexto:focus{outline:1px solid #79797d}
+.daeArqs,#daeConteudo details{overflow:auto;overflow-wrap:anywhere}
+#daeConteudo details{max-height:45%;margin-top:10px;font-size:13px}
+#daeConteudo pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.daeArqs strong{display:block;margin-top:18px}
+.daeArqs p{margin:6px 0}
+.daeFim{margin-top:16px;min-height:42px}
+#daeStatus.problema{color:#ff9389}
+#linhaLegendas{color:var(--sub);font-size:14px;cursor:pointer}
+#linhaLegendas input{vertical-align:middle;accent-color:var(--lime)}
+#linhaLegendas[hidden],.testeRapido [hidden],details.camada[hidden]{display:none!important}
+@media(max-width:760px){
+#mapaDae{height:96dvh}
+.daeGrade{display:flex;flex-direction:column}
+.daeGrade aside{display:flex;gap:10px;flex-shrink:0;padding:6px 14px;align-items:center;border-right:0}
+.daeGrade aside>strong,.daeResumo,.daeDir,.rotaDae img,.rotaDae b{display:none}
+.rotaDae{width:auto;flex-shrink:0;min-height:0;margin:0;padding:8px}
+.rotaDae small{display:inline;margin-left:6px}
+.daeTopo,.daePainel{padding:12px 14px}
+.daeNome strong{font-size:16px}
+.daeAbas{gap:12px;margin:5px 0 8px}
+#mapaDae .daeAbas button{font-size:12px;white-space:normal}
+#daeTexto{padding:10px}
+.daeFim{flex-wrap:wrap;margin-top:8px;gap:5px}
+#daeBotoes{margin-left:auto}
+}

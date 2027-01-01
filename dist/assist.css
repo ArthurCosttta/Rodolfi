@@ -1,0 +1,27 @@
+#ra{position:fixed;inset:auto auto 18px 18px;width:min(386px,calc(100vw - 36px));z-index:9000;background:#1b1b1e;color:#f7f7f7;border:1px solid #414145;border-radius:22px;box-shadow:0 18px 62px #0006;font:14px/1.45 "Segoe UI",sans-serif;display:flex;flex-direction:column;max-height:85dvh;text-align:left;color-scheme:dark;overflow:hidden}
+#ra[hidden],#ra [hidden]{display:none!important}
+#ra *{box-sizing:border-box}
+#ra button,#ra input,#ra textarea{font:inherit;color:inherit}
+#ra button{cursor:pointer;min-height:34px;border-radius:12px;background:#303035;padding:6px 11px;border:0;display:inline-flex;align-items:center;justify-content:center;text-align:left}
+#ra button:hover{background:#45454c}
+#ra button:disabled{opacity:.55}
+#ra .raHead,#ra .raLine{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#ra .raHead{padding:14px 16px;border-bottom:1px solid #ffffff15}
+#ra small{display:block;color:#c2c2ca;font-size:12px}
+#ra .raScroll{overflow:auto;padding:14px;overscroll-behavior:contain}
+#ra .raMsg{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 12px}
+#ra .raMine{background:#333338;margin-left:auto;width:fit-content;max-width:90%;border-radius:15px 15px 3px 15px;padding:9px 13px}
+#ra .raTask{display:block;width:100%;margin:6px 0;padding:11px 13px;white-space:normal;overflow-wrap:anywhere}
+#ra .raTask small{margin-top:3px}
+#ra form{background:#29292e;border:1px solid #ffffff20;margin:0 12px 12px;border-radius:16px;padding:9px}
+#ra textarea{background:none;resize:vertical;width:100%;border:none;padding:4px;min-height:52px;max-height:120px}
+#ra button[type=submit]{background:#ff826e;color:#1c1010;font-weight:650}
+#ra output{color:#90ddc4;padding:4px 16px 10px;font-size:12px}
+#ra .raBatch{padding:10px 0}
+#ra .raBatch input{display:block;width:100%;margin:7px 0;background:#28282d;border:1px solid #666;border-radius:8px;padding:6px}
+#ra .raBatch ol{max-height:160px;overflow:auto;overflow-wrap:anywhere;padding-left:26px}
+#ra .raHead strong{font-size:16px}
+#rdRail [data-r=assist]{background:#ffffff0c}
+@media(max-width:820px){#ra{bottom:10px;left:10px;width:calc(100vw - 20px);max-height:72dvh}}
+
+#ra .raHead,#ra form,#ra output{flex:none}#ra .raScroll{min-height:0}

@@ -1,0 +1,10 @@
+.elenco{display:grid;gap:15px;margin-top:18px;min-width:0}
+.elenco label,.elenco .field{display:block;width:100%;min-width:0}
+.elenco img,.elenco video{display:block;width:100%;max-height:39vh;object-fit:contain;border-radius:12px;background:#101011}
+.elenco small,.elenco p{color:#bbb;margin:0}
+.elenco a{color:inherit}
+.elBtns,.elClip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.elClip video{width:116px;height:96px}.elClip div{min-width:0;flex:1}.elClip b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.elStyle{flex:1;min-width:115px!important;cursor:pointer;font-size:13px}.elStyle video{height:135px;margin-bottom:8px}.elStyle input{accent-color:#ff7969}
+.elenco progress{width:100%;accent-color:#ff7969}.elenco small:empty{display:none}
+.edhead{flex-wrap:wrap}

@@ -11,5 +11,6 @@ if errorlevel 1 (
   start "" "%~dp0dist\index.html"
   exit /b 0
 )
+if exist "%LOCALAPPDATA%\Rodolfo\motor\acesso.txt" powershell.exe -NoProfile -Command "Start-Process -FilePath python.exe -ArgumentList '-B','tools/rodolfo-host.py' -WindowStyle Hidden"
 node.exe server.mjs --open
 if errorlevel 1 pause
